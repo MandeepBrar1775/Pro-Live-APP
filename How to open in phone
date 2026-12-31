@@ -1,0 +1,81 @@
+Run Pro Live on your phone without a laptop
+Follow these steps carefully. This method works on Android.
+Step 1 — Download Pro Live
+On your phone, open this chat and download
+
+[**Download Pro Live Android ZIP**](C:/Users/ASUS/Documents/Codex/2026-12-31/i/outputs/Pro-Live-Android.zip)
+
+Save it in your phone's Downloads folder.
+Step 2 — Install Termux
+1. Open Official Termux installation page.
+2. Install Termux using the official installation options.
+3. Open the Termux app.
+4. You will see a black terminal screen.
+Step 3 — Install required software
+In Termux, copy and paste this command. Press Enter.
+pkg update
+If asked to continue, type y and press Enter.
+
+Then enter
+pkg install nodejs-lts ffmpeg unzip
+Wait until installation finishes.
+Step 4 — Allow access to Downloads
+Enter
+termux-setup-storage
+Tap Allow when Android asks for permission.
+Step 5 — Extract Pro Live
+Copy and paste these commands one at a time.
+mkdir -p ~/pro-live
+unzip -n ~/storage/downloads/Pro-Live-Android.zip -d ~/pro-live
+cd ~/pro-live
+sh 'Start Pro Live.sh'
+When you see Pro Live is running, continue.
+Step 6 — Open Pro Live in Chrome
+1. Leave Termux running.
+2. Open Google Chrome.
+3. Type this address into the address bar
+http://localhost:3000
+4. Press Go.
+Your Pro Live studio should appear.
+Step 7 — Add your phone camera and voice
+1. Tap Add phone camera + voice.
+2. Allow camera permission.
+3. Allow microphone permission.
+4. Check your camera in Preview.
+5. Tap Transition to program.
+6. Speak and check the Audio mixer meter.
+7. Tap Enable audio if needed.
+Step 8 — Add a green-screen background
+1. Select your camera in Sources.
+2. Tap Filters.
+3. Enable Remove background color.
+4. Tap Pick key color.
+5. Tap the green area in the filter preview.
+6. Adjust Similarity, Edge softness and Spill reduction.
+7. Tap Done.
+8. Add an image or video using Sources → +.
+9. Move the background below your camera using the down arrow.
+Step 9 — Connect YouTube
+1. Open YouTube Studio on your phone.
+2. Open the Live Control Room in your browser.
+3. Copy your channel's stream key.
+4. Return to Pro Live.
+5. Under Stream outputs, tap Set up for YouTube 1.
+6. Paste the stream key and save.
+7. Repeat for YouTube 2 and YouTube 3 if needed.
+8. Tap Go live and select your outputs.
+9. Start the broadcast and check reception in YouTube Studio.
+Keep your stream keys private.
+Step 10 — Open Pro Live next time
+You only need to install everything once.
+
+Open Termux and enter
+cd ~/pro-live
+sh 'Start Pro Live.sh'
+Then open Chrome at http://localhost:3000.
+
+Important
+- Keep Termux running and Chrome open.
+- Keep your phone awake during streaming.
+- Start with one YouTube channel. Three simultaneous streams may overheat or overload your phone.
+- The Android setup has not been tested on a physical phone yet.
