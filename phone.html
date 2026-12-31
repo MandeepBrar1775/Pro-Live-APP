@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Pro Live · Phone camera</title><link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/studio.css"></head>
+<body class="phone-page"><main class="phone-shell">
+  <div class="phone-brand"><div class="brand-mark" id="brand-mark"></div><div class="brand-name">Pro <span>Live</span></div></div>
+  <div class="eyebrow"><span class="eyebrow-line"></span> FAST CAMERA RELAY</div><h1>Phone camera</h1>
+  <p class="phone-sub">Connect this camera to your Pro Live studio.</p>
+  <div class="phone-preview"><video id="phone-video" autoplay muted playsinline></video><div id="phone-placeholder"><span data-icon="camera"></span><strong>Camera preview</strong></div></div>
+  <div class="phone-status" id="phone-status" data-state="waiting"><i></i><span>Ready to connect</span></div>
+  <div class="phone-settings">
+    <label class="field">Camera quality<select id="phone-quality"><option value="fast">Fast · 405p</option><option value="standard">Standard · 540p</option><option value="hd">HD · 720p</option></select></label>
+    <label class="field">Camera direction<select id="phone-facing"><option value="environment">Back camera</option><option value="user">Front camera</option></select></label>
+  </div>
+  <label class="field">Camera name<input id="phone-name" maxlength="60" value="Phone camera"></label>
+  <label class="field"><input type="checkbox" id="phone-mic" checked> Include microphone</label>
+  <div class="phone-voice"><span>Microphone level</span><div class="level"><i id="phone-voice-level"></i></div><button class="tool-button" id="phone-enable-audio" hidden>Enable voice</button><small id="phone-voice-status">Voice leveling is applied in the studio.</small></div>
+  <div class="phone-actions"><button class="btn primary" id="phone-start">Connect camera</button><button class="btn secondary" id="phone-switch" hidden>Flip camera</button><button class="btn secondary" id="phone-stop" hidden>Disconnect</button></div>
+  <p class="phone-detail" id="phone-stats">Fast mode sends video through the secure relay. Keep this page open and your screen awake.</p>
+  <p class="error-text" id="phone-error" role="alert"></p>
+  <p class="hint">If access is blocked, open this link in Chrome or Safari and allow camera access. Try mobile data if Wi-Fi cannot open the link.</p>
+</main><script src="/icons.js"></script><script src="/phone.js"></script></body></html>

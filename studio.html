@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pro Live | Production Studio</title><link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/studio.css"></head>
+<body>
+<header class="studio-top">
+  <div class="studio-brand"><div class="brand-mark" id="brand-mark"></div><div><strong>Pro Live</strong><small>Production studio</small></div></div>
+  <div class="top-actions"><span class="session-pill"><i></i> Studio online</span><button class="tool-button" id="mobile-link"><span data-icon="phone"></span> Mobile studio</button><button class="tool-button" id="phone-link"><span data-icon="phone"></span> Phone link</button><button class="tool-button" id="record-btn"><span data-icon="record"></span> Record</button><button class="btn primary" id="live-btn"><span data-icon="broadcast"></span> Go live</button></div>
+</header>
+<main class="studio-work">
+  <div class="studio-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> PRODUCTION</div><h1>Studio mode</h1></div><div class="project-actions"><span id="save-status">Project saved locally</span><button class="tool-button" id="help"><span data-icon="book"></span> Help</button></div></div>
+  <div class="mobile-quick"><button class="btn primary" id="mobile-camera">Add phone camera + voice</button><span>Allow camera and microphone access when prompted.</span></div>
+  <section class="monitors">
+    <div class="monitor-panel"><div class="monitor-head"><div><span class="monitor-dot preview-dot"></span><strong>Preview</strong></div><span id="preview-name">Main scene</span></div>
+      <div class="monitor-surface" id="preview-surface"><canvas id="preview-canvas" width="1280" height="720"></canvas><div class="empty-monitor" id="preview-empty">Add a source to build your scene</div><div id="selection-box" hidden><i data-handle="nw"></i><i data-handle="ne"></i><i data-handle="sw"></i><i data-handle="se"></i></div></div>
+      <div class="monitor-foot"><span>Drag to move · handles to resize</span><button id="fit-source">Fit to screen</button></div>
+    </div>
+    <div class="monitor-panel"><div class="monitor-head"><div><span class="monitor-dot program-dot"></span><strong>Program</strong></div><span id="program-name">No scene live</span></div>
+      <div class="monitor-surface"><canvas id="program-canvas" width="1280" height="720"></canvas><div class="empty-monitor" id="program-empty">Program output</div><div class="on-air" id="on-air" hidden>ON AIR</div></div>
+      <div class="monitor-foot"><span>Stream and recording output</span><span>720p · 30 fps</span></div>
+    </div>
+  </section>
+  <div class="transition-bar"><label>Transition <select id="transition-type"><option value="cut">Cut</option><option value="fade">Fade</option></select></label><button class="btn primary" id="transition"><span data-icon="arrow"></span> Transition to program</button></div>
+  <section class="camera-health"><div class="camera-health-icon" data-icon="phone"></div><div class="camera-health-copy"><strong>Phone camera connection <span class="connection-badge" id="camera-health">Starting</span></strong><p id="camera-health-detail">Fast relay connects phones through the secure invite link.</p></div><button class="tool-button" id="phone-quick"><span data-icon="plus"></span> Connect phone</button></section>
+  <section class="docks">
+    <div class="dock scenes-dock"><div class="dock-head"><h2>Scenes</h2><button class="dock-add" id="new-scene" title="Add scene" aria-label="Add scene" data-icon="plus"></button></div><div id="scenes-list" class="dock-list"></div><div class="dock-actions"><button id="rename-scene">Rename</button><button id="delete-scene">Remove</button></div></div>
+    <div class="dock sources-dock"><div class="dock-head"><h2>Sources</h2><button class="dock-add" id="new-source" title="Add source" aria-label="Add source" data-icon="plus"></button></div><div id="sources-list" class="dock-list"></div><div class="dock-actions"><button id="source-properties">Properties</button><button id="source-filters">Filters</button><button id="source-up" title="Move layer up">↑</button><button id="source-down" title="Move layer down">↓</button><button id="source-remove">Remove</button></div></div>
+    <div class="dock mixer-dock"><div class="dock-head"><h2>Audio mixer</h2><span data-icon="sliders"></span></div><div id="mixer-list" class="dock-list"></div><div class="master-audio"><strong>Master audio</strong><div class="level"><i id="master-meter"></i></div><label>Output <span id="master-value">85%</span><input id="master-volume" type="range" min="0" max="100" value="85"></label><button class="tool-button" id="enable-audio">Enable audio</button><small id="audio-status">Voice leveling and peak protection on</small></div></div>
+    <div class="dock outputs-dock"><div class="dock-head"><h2>Stream outputs</h2><button class="dock-add" id="new-output" aria-label="Add output" data-icon="plus"></button></div><div id="outputs-list" class="dock-list"></div></div>
+  </section>
+  <div class="studio-status"><span id="connection-status"><i></i> Connecting to studio</span><span id="encoder-status">Checking encoder</span></div>
+</main>
+<dialog id="studio-dialog"><div class="modal-head"><h2 id="dialog-title"></h2><button class="icon-btn" id="dialog-close" aria-label="Close" data-icon="x"></button></div><div id="dialog-body"></div></dialog>
+<input type="file" id="file-picker" hidden><div id="toast" role="status" aria-live="polite"></div>
+<script src="/icons.js"></script><script src="/qr.js"></script><script src="/feed.js"></script><script src="/video-filters.js"></script><script src="/studio.js"></script>
+</body></html>

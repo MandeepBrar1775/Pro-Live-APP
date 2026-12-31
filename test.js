@@ -1,0 +1,64 @@
+const { test } = require('node:test');
+const assert = require('node:assert/strict');
+const { spawn } = require('node:child_process');
+const { WebSocket } = require('ws');
+
+test('local studio and phone signaling', { timeout: 60000 }, async t => {
+  const child = spawn(process.execPath, ['server.js'], { cwd: __dirname, env: { ...process.env, PORT: '0', TLS_CERT: '', TLS_KEY: '' }, windowsHide: true });
+  t.after(() => child.kill());
+  const port = await new Promise((resolve, reject) => {
+    let output = '';
+    child.stdout.on('data', b => { output += b; const m = output.match(/localhost:(\d+)/); if (m) resolve(m[1]); });
+    child.on('error', reject); child.on('exit', code => reject(new Error('Server exited: ' + code)));
+  });
+  const base = 'http://127.0.0.1:' + port;
+  const get = async p => fetch(base + p, { signal: AbortSignal.timeout(5000) });
+  const post = async (p, data) => fetch(base + p, { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(data), signal:AbortSignal.timeout(5000) });
+  assert.equal((await get('/')).status, 200);
+  assert.equal((await get('/phone')).status, 200);
+  for (const asset of ['/studio.js','/studio.css','/phone.js','/feed.js','/qr.js','/icons.js','/styles.css']) assert.equal((await get(asset)).status, 200);
+  assert.equal((await fetch(base + '/api/session', {headers:{'X-Forwarded-For':'192.0.2.1'}})).status, 403);
+  assert.equal((await post('/api/mobile/session',{})).status, 403);
+  const session = await (await get('/api/session')).json();
+  assert.ok(session.owner && session.invite);
+  assert.equal((await post('/api/ice',{key:'invalid'})).status, 403);
+  assert.equal((await post('/api/ice',{key:session.invite})).status, 200);
+  const poll = (id, key, instance) => get('/api/poll?' + new URLSearchParams({id,key,instance}));
+  assert.equal((await poll('studio','bad','test')).status, 403);
+  await poll('studio',session.owner,'studio-test');
+  const phone = await (await poll('phone-test1234',session.invite,'phone-test')).json();
+  assert.equal(phone.events[0].event, 'studio-ready');
+  const signal = await post('/api/signal',{from:'phone-test1234',to:'studio',key:session.invite,data:{description:{type:'offer',sdp:'test'}}});
+  assert.equal(signal.status, 200);
+  const events = (await (await poll('studio',session.owner,'studio-test')).json()).events;
+  assert.ok(events.some(e => e.event === 'signal' && e.data.data.description.sdp === 'test'));
+  assert.equal((await post('/api/stream/start',{targets:[]})).status, 403);
+  assert.equal((await post('/api/tunnel/start',{})).status, 403);
+  assert.equal((await post('/api/browser/start',{id:'test-browser',url:'https://example.com'})).status, 403);
+  assert.equal((await post('/api/leave',{id:'phone-test1234',key:session.invite,instance:'phone-test'})).status, 200);
+  const left = (await (await poll('studio',session.owner,'studio-test')).json()).events;
+  assert.ok(left.some(e => e.event === 'peer-left'));
+  const socket = () => new WebSocket(base.replace('http:','ws:')+'/api/camera/relay');
+  const next = (ws, match) => new Promise((resolve,reject)=>{
+    const timer=setTimeout(()=>{ws.off('message',onMessage);reject(new Error('Relay timeout'));},5000);
+    function onMessage(data,binary){if(match(data,binary)){clearTimeout(timer);ws.off('message',onMessage);resolve(data);}}
+    ws.on('message',onMessage);
+  });
+  const studio=socket();t.after(()=>studio.terminate());
+  await new Promise((resolve,reject)=>{studio.once('open',resolve);studio.once('error',reject);});
+  const studioReady=next(studio,(d,b)=>!b&&JSON.parse(d).type==='ready');
+  studio.send(JSON.stringify({role:'studio',key:session.owner}));await studioReady;
+  const joined=next(studio,(d,b)=>!b&&JSON.parse(d).type==='camera-joined');
+  const camera=socket();t.after(()=>camera.terminate());
+  await new Promise((resolve,reject)=>{camera.once('open',resolve);camera.once('error',reject);});
+  const cameraReady=next(camera,(d,b)=>!b&&JSON.parse(d).type==='ready');
+  camera.send(JSON.stringify({role:'phone',key:session.invite,id:'phone-test5678',name:'Test camera'}));
+  await cameraReady;assert.equal(JSON.parse(await joined).name,'Test camera');
+  const video=next(studio,(_d,b)=>b);
+  camera.send(Buffer.from([1,0xff,0xd8,0x01,0xff,0xd9]));
+  const packet=await video;assert.equal(packet[1+packet[0]],1);
+  assert.equal(packet[2+packet[0]],0xff);
+  const audio=next(studio,(_d,b)=>b);
+  camera.send(Buffer.from([2,0,0,0xbb,0x80,1,0]));
+  const sound=await audio;assert.equal(sound[1+sound[0]],2);
+});

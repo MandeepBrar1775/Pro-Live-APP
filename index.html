@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Relay Studio</title><link rel="stylesheet" href="/styles.css"></head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar">
+    <div class="brand"><div class="brand-mark" id="brand-mark"></div><div class="brand-name">Relay <span>Studio</span></div></div>
+    <div class="side-section"><div class="section-label">WORKSPACE</div>
+      <button class="nav-item active" id="nav-studio"><span data-icon="panels"></span>Studio<span class="nav-indicator"></span></button>
+      <button class="nav-item" id="nav-dest"><span data-icon="broadcast"></span>Destinations</button>
+    </div>
+    <div class="side-divider"></div>
+    <div class="side-section scenes-section"><div class="section-heading"><span class="section-label">SCENES</span><button class="icon-btn small" id="add-scene" aria-label="Add scene" title="Add scene" data-icon="plus"></button></div>
+      <div id="scene-list"></div>
+      <button class="text-btn manage-scenes" id="manage-scenes">Manage scenes</button>
+    </div>
+    <div class="side-bottom"><button class="guide-button" id="guide"><span class="guide-icon" data-icon="book"></span><span><strong>Studio guide</strong><small>Setup and help</small></span><span class="guide-arrow" data-icon="chevron"></span></button>
+      <div class="workspace-profile"><div class="avatar">RS</div><div><strong>Local workspace</strong><small>Personal studio</small></div></div>
+    </div>
+  </aside>
+  <div class="workspace">
+    <header class="topbar"><div class="breadcrumb"><span data-icon="grid"></span><span>Workspace</span><span data-icon="chevron"></span><strong>Studio</strong></div><div class="topbar-actions"><button class="icon-btn mobile-guide" id="mobile-guide" title="Studio guide" aria-label="Studio guide" data-icon="book"></button><div class="local-status"><i></i> Local session</div></div></header>
+    <main class="main-content">
+      <div class="page-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> PRODUCTION WORKSPACE</div><h1>Studio</h1><p>Manage your scenes, sources and live outputs.</p></div>
+        <div class="heading-actions"><button class="btn secondary" id="record"><span data-icon="record"></span><span>Record</span></button><button class="btn primary" id="go-live"><span data-icon="broadcast"></span><span>Go live</span></button></div>
+      </div>
+      <div class="studio-grid">
+        <div class="production-column">
+          <section class="panel preview-panel" id="preview-panel">
+            <div class="panel-header"><div class="panel-title"><span class="title-icon" data-icon="monitor"></span><h2>Program preview</h2></div><div class="header-tools"><span class="preview-badge"><i></i> Preview</span><button class="icon-btn" id="expand" title="Expand preview" aria-label="Expand preview" data-icon="expand"></button></div></div>
+            <div class="stage" id="stage"><div class="stage-art" id="stage-art"></div><canvas id="program" width="1280" height="720"></canvas>
+              <div class="stage-empty" id="stage-empty"><div class="stage-tag"><i></i> PROGRAM OUTPUT</div><h3>Build your live scene</h3><p>Add a camera or screen to start<br>composing your broadcast.</p><button class="stage-btn" id="stage-add"><span data-icon="plus"></span> Add a source</button></div>
+              <div class="stage-live" id="stage-live" hidden><i></i> LIVE</div>
+            </div>
+            <div class="preview-footer"><div class="layout-control"><button class="mobile-scenes text-btn" id="mobile-scenes">Scenes</button><span data-icon="layout"></span><label for="layout">Layout</label><select id="layout"><option value="auto">Auto fit</option><option value="split">Side by side</option><option value="pip">Picture in picture</option></select></div><div class="format-label"><span data-icon="film"></span> 720p <b>·</b> 30 fps</div></div>
+          </section>
+          <section class="panel sources-panel"><div class="panel-header"><div class="panel-title"><span class="title-icon" data-icon="layers"></span><h2>Sources</h2><span class="count" id="source-count">0</span></div><button class="text-btn" id="add-source"><span data-icon="plus"></span> Add source</button></div>
+            <div id="source-list" class="source-list"></div>
+          </section>
+        </div>
+        <div class="control-column">
+          <section class="panel mixer-panel"><div class="panel-header"><div class="panel-title"><span class="title-icon" data-icon="sliders"></span><h2>Audio mixer</h2></div></div><div id="mixer-content"></div></section>
+          <section class="panel destinations-panel" id="destinations-panel"><div class="panel-header"><div class="panel-title"><span class="title-icon" data-icon="broadcast"></span><h2>Destinations</h2></div><button class="icon-btn small" id="add-dest" aria-label="Add destination" title="Add destination" data-icon="plus"></button></div><div id="dest-list"></div><div class="dest-footer"><span data-icon="lock"></span> Stream keys stay in this session</div></section>
+          <div class="connection-card"><div class="connection-icon" data-icon="phone"></div><div><strong>Connect a phone</strong><p>Use another device as a camera.</p><button id="pair-phone" class="text-btn">Get invite <span data-icon="arrow"></span></button></div></div>
+        </div>
+      </div>
+      <div class="workspace-foot"><span><i></i> Studio ready</span><span>Relay Studio · Local build</span></div>
+    </main>
+  </div>
+</div>
+<dialog id="modal"><div class="modal-head"><h2 id="modal-title"></h2><button class="icon-btn" id="modal-close" aria-label="Close" data-icon="x"></button></div><div id="modal-body"></div></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="/icons.js"></script><script src="/qr.js"></script><script src="/feed.js"></script><script src="/app.js"></script>
+</body></html>

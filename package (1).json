@@ -1,0 +1,16 @@
+{
+  "name": "pro-live",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Local browser streaming studio with phone cameras and RTMP outputs",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test test.js filter-test.js"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "ws": "8.23.4"
+  }
+}
